@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Super Jeu Idle</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Super Jeu Idle</h1>
+            <div id="currency-display">
+                <span id="coins">0</span> pièces
+            </div>
+        </header>
+
+        <nav id="menu">
+            <button id="play-btn" class="menu-btn active">Jouer</button>
+            <button id="shop-btn" class="menu-btn">Boutique</button>
+            <button id="achievements-btn" class="menu-btn">Succès</button>
+            <button id="stats-btn" class="menu-btn">Stats</button>
+            <button id="prestige-btn" class="menu-btn">Prestige</button>
+            <button id="guide-btn" class="menu-btn">Guide</button>
+        </nav>
+
+        <main>
+            <section id="play-section" class="section active">
+                <div id="clicker-area">
+                    <button id="click-btn">Cliquez-moi !</button>
+                    <p>Clics par seconde: <span id="cps">0</span></p>
+                </div>
+            </section>
+
+            <section id="shop-section" class="section">
+                <h2>Boutique</h2>
+                <div id="upgrades">
+                    <div class="upgrade" data-id="auto-clicker">
+                        <h3>Auto-Cliqueur</h3>
+                        <p>Augmente les clics par seconde</p>
+                        <p>Coût: <span class="cost">10</span> pièces</p>
+                        <button class="buy-btn">Acheter</button>
+                    </div>
+                    <div class="upgrade" data-id="multiplier">
+                        <h3>Multiplicateur</h3>
+                        <p>Double les gains par clic</p>
+                        <p>Coût: <span class="cost">50</span> pièces</p>
+                        <button class="buy-btn">Acheter</button>
+                    </div>
+                    <div class="upgrade" data-id="super-clicker">
+                        <h3>Super Cliqueur</h3>
+                        <p>Clics très rapides</p>
+                        <p>Coût: <span class="cost">100</span> pièces</p>
+                        <button class="buy-btn">Acheter</button>
+                    </div>
+                    <div class="upgrade" data-id="mega-clicker">
+                        <h3>Méga Cliqueur</h3>
+                        <p>Clics ultra rapides</p>
+                        <p>Coût: <span class="cost">500</span> pièces</p>
+                        <button class="buy-btn">Acheter</button>
+                    </div>
+                    <div class="upgrade" data-id="factory">
+                        <h3>Usine</h3>
+                        <p>Production automatique massive</p>
+                        <p>Coût: <span class="cost">1000</span> pièces</p>
+                        <button class="buy-btn">Acheter</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="achievements-section" class="section">
+                <h2>Succès</h2>
+                <div id="achievements">
+                    <div class="achievement" data-id="first-click">
+                        <h3>Premier Clic</h3>
+                        <p>Cliquez pour la première fois</p>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                        <p>Récompense: +1 pièce</p>
+                    </div>
+                    <div class="achievement" data-id="click-master">
+                        <h3>Maître des Clics</h3>
+                        <p>Faites 1000 clics</p>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                        <p>Récompense: Multiplicateur x2</p>
+                    </div>
+                    <div class="achievement" data-id="shopper">
+                        <h3>Acheteur Compulsif</h3>
+                        <p>Achetez 10 améliorations</p>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                        <p>Récompense: +100 pièces</p>
+                    </div>
+                    <div class="achievement" data-id="millionaire">
+                        <h3>Millionnaire</h3>
+                        <p>Accumulez 1 000 000 pièces</p>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                        <p>Récompense: CPS x5</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stats-section" class="section">
+                <h2>Statistiques</h2>
+                <div id="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total des clics :</span>
+                        <span class="stat-value" id="total-clicks">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Pièces gagnées :</span>
+                        <span class="stat-value" id="total-coins-earned">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Temps joué :</span>
+                        <span class="stat-value" id="playtime">0s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Améliorations achetées :</span>
+                        <span class="stat-value" id="upgrades-bought">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">CPS maximum :</span>
+                        <span class="stat-value" id="max-cps">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="prestige-section" class="section">
+                <h2>Système de Prestige</h2>
+                <div id="prestige-info">
+                    <p>Niveau de prestige : <span id="prestige-level">0</span></p>
+                    <p>Multiplicateur permanent : x<span id="prestige-multiplier">1</span></p>
+                    <p>Points de prestige disponibles : <span id="prestige-points">0</span></p>
+                    <p>Requis pour prestige : <span id="prestige-requirement">1 000 000</span> pièces</p>
+                    <button id="prestige-action-btn" disabled>Prestige !</button>
+                </div>
+            </section>
+
+            <section id="guide-section" class="section">
+                <h2>Guide du Jeu</h2>
+                <div id="guide-content">
+                    <h3>Comment jouer :</h3>
+                    <ul>
+                        <li>Cliquez sur le bouton "Cliquez-moi !" pour gagner des pièces.</li>
+                        <li>Les pièces sont gagnées automatiquement grâce aux améliorations.</li>
+                        <li>Utilisez la Boutique pour acheter des améliorations qui augmentent vos gains.</li>
+                        <li>Le but est d'accumuler le plus de pièces possible !</li>
+                    </ul>
+                    <h3>Améliorations :</h3>
+                    <ul>
+                        <li><strong>Auto-Cliqueur :</strong> Génère des clics automatiquement.</li>
+                        <li><strong>Multiplicateur :</strong> Double les pièces gagnées par clic.</li>
+                        <li><strong>Super Cliqueur :</strong> Génère beaucoup de clics par seconde.</li>
+                        <li><strong>Méga Cliqueur :</strong> Génère des clics ultra rapides.</li>
+                        <li><strong>Usine :</strong> Production automatique massive.</li>
+                    </ul>
+                    <h3>Paramètres :</h3>
+                    <button id="reset-btn" class="reset-button">🔄 Recommencer le jeu</button>
+                    <p><small>Cette action effacera toutes vos données et recommencera depuis zéro.</small></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="static/js/game.js"></script>
+</body>
+</html>

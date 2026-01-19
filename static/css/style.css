@@ -1,0 +1,557 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#game-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 800px;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(145deg, #4facfe 0%, #00f2fe 100%);
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 8px 20px rgba(79, 172, 254, 0.3);
+}
+
+#currency-display {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-top: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    display: block;
+}
+
+#menu {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.menu-btn {
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 0 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.menu-btn:hover {
+    background-color: #45a049;
+}
+
+.menu-btn.active {
+    background-color: #357a38;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+#clicker-area {
+    text-align: center;
+    margin: 50px 0;
+}
+
+#click-btn {
+    background-color: #ff6b6b;
+    border: none;
+    color: white;
+    padding: 20px 40px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 24px;
+    margin: 20px 0;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#click-btn:hover {
+    background: linear-gradient(145deg, #ff5252 0%, #ff1f1f 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(255, 107, 107, 0.6);
+}
+
+#click-btn:active {
+    transform: scale(0.95) translateY(0);
+    box-shadow: 0 4px 10px rgba(255, 107, 107, 0.4);
+}
+
+#cps {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+#upgrades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.upgrade {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+.upgrade h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.cost {
+    font-weight: bold;
+    color: #ff6b6b;
+}
+
+.buy-btn {
+    background-color: #2196F3;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: #0b7dda;
+}
+
+.buy-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+#guide-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#guide-content h3 {
+    color: #333;
+    margin-top: 30px;
+}
+
+#guide-content ul {
+    text-align: left;
+    padding-left: 20px;
+}
+
+#guide-content li {
+    margin-bottom: 10px;
+}
+
+/* Achievements */
+#achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.achievement {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+.achievement.completed {
+    border-color: #4CAF50;
+    background-color: #e8f5e8;
+}
+
+.achievement h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #ddd;
+    border-radius: 5px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #4CAF50;
+    transition: width 0.3s ease;
+}
+
+/* Stats */
+#stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.stat-label {
+    font-weight: bold;
+    color: #333;
+}
+
+.stat-value {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* Prestige */
+#prestige-info {
+    text-align: center;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    border: 2px solid #ffd700;
+}
+
+#prestige-info p {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+#prestige-btn {
+    background-color: #ffd700;
+    border: none;
+    color: #333;
+    padding: 15px 30px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background-color 0.3s;
+}
+
+#prestige-btn:hover:not(:disabled) {
+    background-color: #ffed4e;
+}
+
+#prestige-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Click animations */
+@keyframes click-effect {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.click-animation {
+    animation: click-effect 0.2s ease;
+}
+
+/* Floating coins animation */
+@keyframes float-up {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-50px); }
+}
+
+.floating-coin {
+    position: absolute;
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 20px;
+    pointer-events: none;
+    animation: float-up 1s ease-out forwards;
+}
+
+/* Reset button */
+.reset-button {
+    background-color: #ff4444;
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 10px 0;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.reset-button:hover {
+    background-color: #cc0000;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    #game-container {
+        width: 100%;
+        padding: 15px;
+        margin: 0;
+    }
+
+    header {
+        margin-bottom: 15px;
+    }
+
+    #currency-display {
+        font-size: 20px;
+        margin-top: 5px;
+    }
+
+    /* Mobile menu */
+    #menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 15px;
+    }
+
+    .menu-btn {
+        flex: 1 1 calc(33.333% - 5px);
+        min-width: 0;
+        padding: 10px 5px;
+        font-size: 12px;
+        font-weight: bold;
+        text-align: center;
+        border-radius: 6px;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Mobile sections */
+    .section {
+        padding: 15px 0;
+    }
+
+    /* Mobile click button */
+    #click-btn {
+        width: 100%;
+        max-width: 250px;
+        padding: 25px 20px;
+        font-size: 20px;
+        margin: 15px auto;
+        display: block;
+    }
+
+    /* Mobile upgrades */
+    #upgrades {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .upgrade {
+        padding: 12px;
+        text-align: center;
+    }
+
+    .upgrade h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .upgrade p {
+        font-size: 14px;
+        margin: 5px 0;
+    }
+
+    .buy-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    /* Mobile achievements */
+    #achievements {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .achievement {
+        padding: 12px;
+    }
+
+    .achievement h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .achievement p {
+        font-size: 14px;
+        margin: 5px 0;
+    }
+
+    /* Mobile stats */
+    #stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-item {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    /* Mobile prestige */
+    #prestige-info {
+        padding: 15px;
+    }
+
+    #prestige-info p {
+        font-size: 16px;
+        margin: 8px 0;
+    }
+
+    #prestige-btn {
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+        margin-top: 15px;
+    }
+
+    /* Mobile guide */
+    #guide-content {
+        padding: 0 10px;
+    }
+
+    #guide-content h3 {
+        font-size: 18px;
+        margin-top: 20px;
+    }
+
+    #guide-content ul {
+        padding-left: 15px;
+    }
+
+    #guide-content li {
+        font-size: 14px;
+        margin-bottom: 8px;
+        line-height: 1.4;
+    }
+
+    /* Mobile reset button */
+    .reset-button {
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+        margin: 15px 0;
+    }
+
+    /* Touch-friendly interactions */
+    button {
+        min-height: 44px; /* iOS touch target minimum */
+        min-width: 44px;
+    }
+
+    /* Prevent zoom on input focus */
+    input, select, textarea, button {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+    #game-container {
+        padding: 10px;
+    }
+
+    .menu-btn {
+        flex: 1 1 calc(50% - 5px);
+        padding: 12px 8px;
+        font-size: 11px;
+    }
+
+    #click-btn {
+        padding: 20px 15px;
+        font-size: 18px;
+    }
+
+    .upgrade, .achievement {
+        padding: 10px;
+    }
+
+    .stat-item {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+    #game-container {
+        padding: 10px;
+    }
+
+    #menu {
+        margin-bottom: 10px;
+    }
+
+    .menu-btn {
+        padding: 8px 5px;
+        font-size: 11px;
+    }
+
+    #click-btn {
+        padding: 15px 10px;
+        font-size: 16px;
+        margin: 10px auto;
+    }
+
+    .section {
+        padding: 10px 0;
+    }
+}
